@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /seeker/
+Disallow: /company/
+Disallow: /auth/
+Disallow: /uploads_private/
+Disallow: /tools/
+Disallow: /config/
+Disallow: /includes/
+
+Allow: /

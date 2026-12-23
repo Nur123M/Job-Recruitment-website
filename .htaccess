@@ -1,0 +1,31 @@
+# Root .htaccess — JobMatch
+# Handles 404, security headers, and blocks direct access to sensitive folders.
+
+# ---- Custom 404 ----
+ErrorDocument 404 /job-matching-platform/404.php
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---- Block direct access to sensitive files ----
+<FilesMatch "(^\.|\.sql$|\.md$|composer\.(json|lock)$)">
+    Require all denied
+</FilesMatch>
+
+# ---- Block direct access to sensitive directories ----
+RedirectMatch 403 ^/job-matching-platform/(config|includes|tools)/.*$
+
+# ---- Basic caching for static assets ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>

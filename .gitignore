@@ -1,0 +1,20 @@
+# Local config & secrets
+config/database.php
+config/constants.php
+
+# Private uploads
+uploads_private/
+
+# One-time utility scripts
+tools/
+
+# System & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies & caches
+vendor/
+node_modules/
+*.log
